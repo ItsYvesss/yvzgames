@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JEAN-YVES GAMES</title>
+<meta name="claude:search" content="JEAN-YVES GAMES is a neon, animated games portal. Visitors browse a grid of game cards (Game 1, Game 2 and an empty slot for future games) and click to play. It has a dark cyberpunk look with a particle background, glitch title and tilting cards. Similar to an arcade or indie game hub.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#07060f;--fg:#f4f1ff;--mut:#9a93c4;--card:rgba(255,255,255,.05);--bd:rgba(255,255,255,.12);--a:#00f0ff;--b:#ff2bd6;--c:#ffe14d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f0ff;--fg:#17102e;--mut:#5b5380;--card:rgba(255,255,255,.7);--bd:rgba(23,16,46,.15)}}
+:root[data-theme="light"]{--bg:#f3f0ff;--fg:#17102e;--mut:#5b5380;--card:rgba(255,255,255,.7);--bd:rgba(23,16,46,.15)}
+:root[data-theme="dark"]{--bg:#07060f;--fg:#f4f1ff;--mut:#9a93c4;--card:rgba(255,255,255,.05);--bd:rgba(255,255,255,.12)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Trebuchet MS",system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden;min-height:100vh}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.glow{position:fixed;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--b),transparent 65%);opacity:.25;pointer-events:none;z-index:0;transform:translate(-50%,-50%);left:50%;top:30%;transition:left .25s ease-out,top .25s ease-out}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 60%,transparent);border-bottom:1px solid var(--bd)}
+.logo{font-weight:900;letter-spacing:.12em;font-size:1rem}
+.logo span{color:var(--a)}
+nav .r{display:flex;gap:18px;align-items:center}
+nav a{color:var(--mut);text-decoration:none;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+nav a:hover{color:var(--a)}
+nav button{background:none;border:1px solid var(--bd);color:var(--fg);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:1rem}
+main{position:relative;z-index:1}
+.hero{text-align:center;padding:12vh 5vw 8vh}
+.badge{display:inline-block;border:1px solid var(--a);color:var(--a);padding:6px 16px;border-radius:999px;font-size:.75rem;letter-spacing:.25em;font-weight:800;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 24px var(--a)}}
+h1{font-size:clamp(2.6rem,10vw,7.5rem);line-height:.95;margin:28px 0 18px;font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+.glitch{position:relative;display:inline-block;background:linear-gradient(90deg,var(--a),var(--b),var(--c),var(--a));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;-webkit-background-clip:text;background-clip:text;color:transparent;background-image:inherit;opacity:.8}
+.glitch::before{transform:translate(3px,0);clip-path:inset(0 0 60% 0);animation:g1 3s infinite steps(1);background-image:linear-gradient(var(--a),var(--a))}
+.glitch::after{transform:translate(-3px,0);clip-path:inset(60% 0 0 0);animation:g2 2.6s infinite steps(1);background-image:linear-gradient(var(--b),var(--b))}
+@keyframes g1{0%,90%{opacity:0}92%{opacity:.9;transform:translate(5px,-2px)}96%{opacity:.9;transform:translate(-4px,2px)}100%{opacity:0}}
+@keyframes g2{0%,85%{opacity:0}88%{opacity:.9;transform:translate(-5px,2px)}94%{opacity:.9;transform:translate(4px,-1px)}100%{opacity:0}}
+.sub{max-width:560px;margin:0 auto 34px;color:var(--mut);font-size:1.1rem}
+.cta{display:inline-block;padding:16px 38px;border-radius:14px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:#07060f;background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 0 30px rgba(255,43,214,.45);transition:transform .2s}
+.cta:hover{transform:scale(1.06) rotate(-1deg)}
+.ticker{overflow:hidden;border-block:1px solid var(--bd);padding:12px 0;margin:4vh 0;white-space:nowrap;background:var(--card)}
+.ticker div{display:inline-block;animation:tick 22s linear infinite;font-weight:900;letter-spacing:.3em;color:var(--mut);font-size:.9rem}
+.ticker b{color:var(--c)}
+@keyframes tick{to{transform:translateX(-50%)}}
+section{padding:6vh 5vw}
+h2{font-size:clamp(1.6rem,4vw,2.6rem);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+.lead{color:var(--mut);margin:0 0 34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:26px;perspective:1000px}
+.card{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:22px;overflow:hidden;transition:transform .15s,box-shadow .3s;transform-style:preserve-3d;backdrop-filter:blur(8px)}
+.card:hover{box-shadow:0 0 40px var(--glow,var(--a))}
+.thumb{height:190px;display:grid;place-items:center;font-size:5rem;background:var(--g);position:relative;overflow:hidden}
+.thumb::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 2px,transparent 2px 4px)}
+.thumb span{animation:float 3s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+@keyframes float{50%{transform:translateY(-12px) rotate(6deg)}}
+.body{padding:20px}
+.tag{font-size:.7rem;letter-spacing:.2em;font-weight:800;color:var(--glow,var(--a))}
+.body h3{margin:6px 0;font-size:1.4rem;text-transform:uppercase}
+.body p{margin:0 0 18px;color:var(--mut);font-size:.95rem}
+.play{display:block;text-align:center;padding:12px;border-radius:12px;font-weight:900;letter-spacing:.14em;text-decoration:none;color:var(--fg);border:1px solid var(--glow,var(--a));transition:.2s}
+.play:hover{background:var(--glow,var(--a));color:#07060f}
+.play.off{opacity:.55;pointer-events:none;border-style:dashed}
+.empty{display:grid;place-items:center;min-height:330px;text-align:center;border:2px dashed var(--bd);background:transparent;color:var(--mut)}
+.empty big{font-size:3.5rem;display:block;color:var(--a)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;text-align:center}
+.stat{padding:26px 10px;border:1px solid var(--bd);border-radius:18px;background:var(--card)}
+.stat b{display:block;font-size:2.4rem;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat small{color:var(--mut);letter-spacing:.15em;text-transform:uppercase;font-size:.7rem}
+footer{position:relative;z-index:1;text-align:center;padding:50px 5vw 60px;color:var(--mut);border-top:1px solid var(--bd);margin-top:6vh}
+.reveal{opacity:0;transform:translateY(40px);transition:1s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+#arcade{position:fixed;inset:0;z-index:9999;background:#020318;height:100dvh}
+#arcade:not([hidden]){display:flex;flex-direction:column}
+#arcade header{display:flex;align-items:center;justify-content:space-between;padding:5px 3vw;color:white;background:#09091e;font:bold 14px system-ui}
+#arcade button{cursor:pointer;border:1px solid cyan;background:#101334;color:cyan;padding:7px 16px;border-radius:8px;font-weight:bold}
+#arcade iframe{border:0;flex:1;width:100%;min-height:0}
+body:has(#arcade:not([hidden])){overflow:hidden}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="glow" id="glow"></div>
+<nav>
+  <div class="logo">JEAN-YVES <span>GAMES</span></div>
+  <div class="r"><a href="#games">Games</a><a href="#about">About</a><button id="th" aria-label="Toggle theme">🌗</button></div>
+</nav>
+<main>
+  <header class="hero">
+    <span class="badge">● NOW LOADING NEW WORLDS</span>
+    <h1><span class="glitch" data-t="JEAN-YVES">JEAN-YVES</span><br><span class="glitch" data-t="GAMES">GAMES</span></h1>
+    <p class="sub">Welcome to the arena. Pick a game, break your high score and come back for the next drop.</p>
+    <a class="cta" href="#games">Enter the Arena</a>
+  </header>
+
+  <div class="ticker"><div id="tk"></div></div>
+
+  <section id="games">
+    <h2 class="reveal">🎮 The Games</h2>
+    <p class="lead reveal">Choose your challenge.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="about">
+    <div class="stats reveal">
+      <div class="stat"><b data-n="1">0</b><small>Playable game</small></div>
+      <div class="stat"><b data-n="9999">0</b><small>Fun Level</small></div>
+      <div class="stat"><b data-n="100">0</b><small>% Free</small></div>
+      <div class="stat"><b data-n="1">0</b><small>Creator</small></div>
+    </div>
+  </section>
+</main>
+<footer>Made with 💜 by JEAN-YVES · More games coming soon</footer>
+
+<div id="arcade" hidden><header><button id="exitGame">‹ Games</button><strong>INSANE DASH</strong><button id="expandGame">Full screen</button></header></div>
+<script>
+const gameHTML="<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover\"><title>INSANE DASH • Midnight Freeze<\/title>\n<style>*{margin:0;touch-action:none;user-select:none}body{background:#020318;display:grid;place-items:center;height:100dvh;overflow:hidden}canvas{width:min(100vw,177.7778dvh);aspect-ratio:16/9;cursor:pointer}<\/style>\n<canvas width=960 height=540 aria-label=\"Insane Dash. Enter to play, Space to jump, P to pause.\"><\/canvas>\n<script>\n'use strict'\nconst canvas=document.querySelector('canvas'),g=canvas.getContext('2d'),B=60/128,F=432,\nice='#66efff',red='#ff2858',lime='#4aff99',gold='#ffdc45',ink='#060827',white='#f3ffff',\ncolors=[red,white,lime,'#995aff'],names=['Santa','Snowman','Elf','Dark Krampus']\nlet prefs={best:[0,0,0],skin:0,mute:false,fx:true}\ntry{Object.assign(prefs,JSON.parse(localStorage.insaneWinter))}catch{}\nfunction save(){try{localStorage.insaneWinter=JSON.stringify(prefs)}catch{}}\n// Levels. Each space-separated bar lasts four beats. Digits are spike counts,\n// G gap, B box, P pad, O orb crossing, S start flight, - continue, X exit.\n// * pairs two jumps, ! triples them. Keep a clear bar after flight.\nconst levels=[\n['Frosty Start','EASY',150,\n'. 1 1 2 1 B 1 G 2 B * 1 P 2 G B * 2 B G P * B 2 1 * G 2 P B * 2 .'],\n['Candy Cane Chaos','MEDIUM',182,\n'. 2 B * G P 3 O * G B O P * 3 . S - - - - X . 2 * O B 3 P G * O * 3 B P O 3 .'],\n['INSANE DASH','DEMON',236,\n'. 3 * ! O P ! * S - - - X . 3 ! * O ! W - - X . S - - X . ! O * ! P W - - - X . ! 3 ! .']]\nlet mode='home',level=0,unit,end,objects=[],flights=[],practice=false,checkpoint,attempt,p,t=0,held=false,buffer=0,dead=0,shake=0,flash=0,particles=[],trail=[],buttons=[],msg='',until=0\n// W ... X creates a wave corridor. Collision and drawing share its contour.\nconst waves=[]\nfunction lane(a,u){\n const span=a>100?1:1.25\n return 248+68*(Math.abs(mod(u/span+0.5,2)-1)*2-1)\n}\nfunction radius(a,u,len){return (a>100?66:82)+90*Math.max(0,1-u,len?1+u-len:0)}\nfunction build(){\n waves.length=0\n let waveStart=null\n let bars=levels[level][3].split(' '),start\n unit=levels[level][2];end=bars.length*4;objects=[];flights=[]\n function add(k,b,w,h=0,y=F){objects.push({k,x:b*unit,w,h,y})}\n function spikes(b,n){for(let i=0;i<n;i++)add('spike',b+(i-(n-1)/2)*38/unit,38,44)}\n bars.forEach((c,i)=>{\n let b=i*4+1\n if(+c)spikes(b,+c)\n if(c==='*'){spikes(b,level+1);spikes(b+2,2)}\n if(c==='!')for(let j=0;j<3;j++)spikes(b-.36+j*1.4,3)\n if(c==='B'){add('box',b,56,56);add('box',b+.5+28/unit,unit,56)}\n if(c==='G')add('pit',b,.74*unit)\n if(c==='P'){add('pad',b-.6,62);spikes(b+.25,4)}\n if(c==='O'){add('pit',b+.43,1.56*unit);add('orb',b+.05,44,0,F-117)}\n if(c==='W'){waveStart=b;add('wave',b,62)}\n if(c==='X'&&waveStart!==null){waves.push([waveStart,b]);waveStart=null;add('out',b,62);return}\n if(c==='S'){start=b;add('in',b,62)}\n if(c==='X'){\n flights.push([start,b]);add('out',b,62)\n for(let a=start+2;a<b-1;a+=1.5){\n let cy=253+Math.sin((a-start)*.79)*(level===2?71:48),r=level===2?83:112\n add('low',a,94,F-cy-r);add('high',a,94,cy-r-64,64)\n }\n }\n })\n objects.sort((a,b)=>a.x-b.x)\n}\n// Web Audio. Sequence sixteenth notes from the same beat clock as the level.\nlet ac,bus,next=0\nfunction audio(){\n try{if(!ac){ac=new AudioContext();bus=ac.createGain();bus.connect(ac.destination)}\n ac.resume();bus.gain.value=prefs.mute?0:.38}catch{}\n}\nfunction tone(f,d,v,type='sine',to=f,delay=0){\n if(!ac||!bus||prefs.mute)return\n let o=ac.createOscillator(),a=ac.createGain(),s=ac.currentTime+delay\n o.type=type;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(to,s+d)\n a.gain.setValueAtTime(.0001,s);a.gain.linearRampToValueAtTime(v,s+.005);a.gain.exponentialRampToValueAtTime(.0001,s+d)\n o.connect(a);a.connect(bus);o.start(s);o.stop(s+d)\n}\nfunction music(){\n while(next<=p.b*4){\n let n=next++,i=n%64,drop=n%128>=64,root=[55,43.65,65.41,49][i>>4]\n // Demon track: Phrygian bass riff, detuned organ chords and iron bells.\n if(level===2){\n const bass=41.2*2**([0,1,0,-2,0,6,1,0][(n>>4)%8]/12)\n if(n%4===0||n%16===14)tone(191,.31,.84,'sine',32)\n if(n%8===4)tone(390,.15,.28,'triangle',55)\n if(n%2===0||drop)tone(8200,.044,.04,'square',3600)\n if(n%16===0){\n for(let r of [2,2.01,2.378,3,4.01])tone(bass*r,1.84,.078,'sawtooth',bass*r*.987)\n tone(bass*16,1.6,.18,'sine',bass*15.9)\n }\n if(n%2===0){\n let f=bass*[1,2,1,1.059,1,1.5,2,1.059][(n>>1)%8]\n tone(f,.27,.43,'sine',f*.95);tone(f*3,.21,.15,'sawtooth',f)\n if(drop||p.wave)tone(f*8,.16,.073,'square',f*4)\n }\n if(n%64===0){tone(154,1.2,.7,'sine',27);flash=.21;shake=9}\n continue\n }\n if(n%4===0)tone(173,.25,.85,'sine',37)\n if(n%8===4)tone(300,.14,.21,'triangle',70)\n if(n%2===0)for(let f of [5400,7190,9130])tone(f,.046,.028,'square',f*.74)\n if(n%4===2||drop&&n%4===0)tone(root*(drop?2:1),drop?.21:.28,.17,drop?'sawtooth':'triangle',root*.92)\n if(n%128===64){tone(147,1,.7,'sine',31);flash=.28;if(level===2)shake=10}\n let m=[7,7,7,null,7,7,7,null,7,10,3,5,7,null,null,null,8,8,8,8,8,7,7,7,7,5,5,7,5,null,10,null][(n>>1)%32]\n if(n%2===0&&m!=null)for(let h of [1,2.01,3.97])tone(440*2**(m/12)*h,.36,.105/h)\n }\n}\n// Run state and physics. Positions use pixels, simulation time uses beats.\nfunction start(i,training=false){\n level=i;practice=training;checkpoint=null;attempt=0;build();reset()\n}\nfunction reset(){\n p=checkpoint?{...checkpoint}:{b:0,y:F,v:0,ground:true,ship:false,angle:0,used:-1}\n next=Math.ceil(p.b*4);attempt++;dead=shake=flash=buffer=0;held=false;trail=[];particles=[];mode='run';until=0\n}\nfunction note(s){msg=s;until=t+1.25}\nfunction mark(){if(mode==='run'&&practice){checkpoint={...p};note('Checkpoint saved')}}\nfunction record(){\n if(!practice){prefs.best[level]=Math.max(prefs.best[level],Math.floor(100*p.b/end));save()}\n}\nfunction burst(x,y,n,win=false){\n for(let j=0;j<n;j++)particles.push({x:win?Math.random()*960:x,y:win?-Math.random()*320:y,vx:(Math.random()-.5)*(win?180:780),vy:win?120:-Math.random()*590,life:win?4:.8,c:[ice,red,gold,lime,white][j%5]})\n}\nfunction crash(){\n record();mode='dead';dead=.72;shake=19;flash=.5;burst(211,p.y-20,62);tone(210,.38,.48,'sawtooth',22)\n}\nfunction jump(v,f){p.v=-v;p.ground=false;buffer=0;tone(f,.13,.17,'triangle',f*2.7)}\nfunction step(dt){\n let d=dt/B,old=p.y,prev=p.b;p.b+=d;let x=p.b*unit\n buffer-=dt\n for(let [a,b] of flights){\n if(prev<a&&p.b>=a){p.ship=true;p.v=-295;p.ground=false;tone(320,.32,.24,'sine',1280)}\n if(prev<b&&p.b>=b){p.ship=false;p.v=0;p.angle=0;tone(960,.3,.24,'sine',240)}\n }\n for(let [a,b] of waves){\n if(prev<a&&p.b>=a){\n p.wave=true;p.ground=false;p.y=268;trail=[];buffer=0\n tone(130,.38,.4,'sawtooth',1560);shake=6\n }\n if(prev<b&&p.b>=b){p.wave=false;p.angle=p.v=buffer=0;trail=[];tone(920,.26,.24,'triangle',110)}\n if(p.wave&&p.b>=a&&p.b<b){\n let u=p.b-a\n p.v=held?-unit:unit;p.angle=held?-Math.PI/4:Math.PI/4\n p.y+=p.v*d\n if(p.y<94||p.y>F+9||Math.abs(p.y-20-lane(a,u))+9>radius(a,u,b-a))return crash()\n return\n }\n }\n if(p.ship){\n p.v=Math.max(-275,Math.min(275,p.v+(held?-835:720)*d));p.angle=p.v*.0017\n }else{\n if(p.ground&&(held||buffer>0))jump(336,250)\n p.v+=530*d;if(!p.ground)p.angle=Math.min(Math.PI/2,p.angle+d*1.25)\n }\n p.y+=p.v*d;p.ground=false\n let floor=F\n for(let o of objects){\n let dx=Math.abs(x-o.x)\n if(o.k==='pit'&&dx<o.w/2-10)floor=999\n }\n for(let o of objects){\n let dx=Math.abs(x-o.x)\n if(dx>o.w/2+45)continue\n if(o.k==='box'&&dx<o.w/2+16){\n if(old>F-o.h+.1&&p.y>F-o.h)return crash()\n floor=Math.min(floor,F-o.h)\n }\n if(o.k==='pad'&&dx<o.w/2+12&&p.y>=F-7&&p.v>=0){jump(475,395);flash=.15}\n if(o.k==='orb'&&buffer>0&&p.used!==o.x&&Math.hypot(dx,p.y-20-o.y)<68){\n p.used=o.x;jump(323,630);flash=.22;burst(211,p.y-20,9)\n }\n // Intersect the inset player rectangle with the triangle at its deepest point.\n if(['spike','low','high'].includes(o.k)){\n let depth=o.k==='high'?o.y+o.h-(p.y-34):p.y-(F-o.h)\n if(depth>6&&dx<13+o.w/2*Math.min(1,(depth-6)/o.h))return crash()\n }\n }\n if(p.ship&&(p.y>=F||p.y<98)||p.y>500)return crash()\n if(p.y>=floor&&p.v>=0){\n if(old>floor+4)return crash()\n p.y=floor;p.ground=true;p.v=p.angle=0\n }\n if(p.b>=end){\n p.b=end;record();mode='win';burst(0,0,180,true)\n ;[523,659,784,1047,1568].forEach((f,i)=>tone(f,.6,.35,'triangle',f,.12*i))\n }\n}\n// Input\nfunction pause(){held=false;buffer=0;if(mode==='run')mode='pause';else if(mode==='pause')mode='run'}\nfunction press(){held=true;buffer=.115}\nonkeydown=e=>{\n if(e.repeat)return\n audio()\n if(['Space','ArrowUp','Enter'].includes(e.code)){\n e.preventDefault()\n if(mode===\"run\")press();else if(mode===\"home\")mode='select';else if(mode==='select')start(level);else if(mode==='pause')pause()\n }\n if(e.code==='KeyC')mark()\n if(e.code==='KeyM')mute()\n if(['KeyP','Escape'].includes(e.code)){if(['run','pause'].includes(mode))pause();else if(mode!=='dead')mode='home'}\n}\nonkeyup=e=>{if(['Space','ArrowUp','Enter'].includes(e.code))held=false}\ncanvas.onpointerdown=e=>{\n audio();let r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*960/r.width,y=(e.clientY-r.top)*540/r.height\n let hit=buttons.find(b=>b.mode===mode&&Math.abs(x-b.x)<=b.w/2&&Math.abs(y-b.y)<=b.h/2)\n if(hit)hit.fn();else if(mode==='run')press()\n}\nwindow.onpointerup=window.onpointercancel=()=>held=false\nonblur=()=>{if(mode==='run')pause()}\nfunction mute(){prefs.mute=!prefs.mute;save();audio()}\n// Rendering primitives\nconst rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)}\nfunction poly(c,...v){g.beginPath();for(let j=0;j<v.length;j+=2)g.lineTo(v[j],v[j+1]);g.closePath();g.fillStyle=c;g.fill()}\nfunction circle(x,y,r,c){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=c;g.fill()}\nfunction glow(c,n=14){g.shadowColor=c;g.shadowBlur=prefs.fx?n:0}\nfunction off(){g.shadowBlur=0}\nfunction grad(y,h,...cs){let a=g.createLinearGradient(0,y,0,y+h);cs.forEach((c,i)=>a.addColorStop(i/(cs.length-1),c));return a}\nfunction label(s,x,y,size,c=white,stroke=4){\n g.font='1000 '+size+'px Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=stroke;g.strokeStyle=ink\n if(stroke)g.strokeText(s,x,y);g.fillStyle=c;g.fillText(s,x,y)\n}\nconst rand=i=>Math.sin(i*74.271)*.5+.5,mod=(x,n)=>(x%n+n)%n\nfunction sky(scroll,pulse){\n rect(-20,-20,1000,580,grad(0,470,'#08062b','#20146a','#3043bc','#00a6ea'))\n for(let i=0;i<96;i++)rect(rand(i)*960,rand(i+227)*322,2,2,'#befcff99')\n let aura=g.createRadialGradient(753,156,64,753,156,232)\n aura.addColorStop(0,'#76edffa0');aura.addColorStop(1,'#509cff00');rect(510,-20,480,430,aura)\n circle(753,156,81,grad(75,162,white,'#81ddff'))\n for(let i=0;i<14;i++)circle(753+Math.sin(i)*55*rand(i),156+Math.cos(i)*54,4+rand(i)*9,'#509ceb21')\n for(let l=0;l<2;l++)for(let j=-1;j<10;j++){\n let a=scroll*(.04+l*.045),x=j*132-mod(a,132),y=180+rand(j+Math.floor(a/132)+l*13)*104+l*48\n poly(l?'#222c87':'#3747a7',x-110,440,x+50,y,x+226,440)\n poly('#83cdff60',x+50,y,x+99,y+48,x+60,y+28,x+42,y+41,x+38,y+26,x+13,y+56)\n }\n for(let l=0;l<2;l++)for(let j=-1;j<22;j++){\n let a=scroll*(.16+l*.14),i=j+Math.floor(a/56),x=j*56-mod(a,56),h=55+rand(i+33*l)*116-l*16,c=l?'#090f40':'#162369'\n if(l&&i%4===0){\n rect(x,376,90,90,c);rect(x+60,331,12,48,c)\n poly(c,x-10,377,x+34,331,x+100,377);poly('#97cbff',x-10,377,x+34,326,x+100,377,x+34,337)\n for(let k=0;k<4;k++)rect(x+12+k*17,387,8,13,k%3?gold:'#3046a1')\n }else{\n rect(x-4,396,8,64,c)\n for(let k=0;k<4;k++){let y=453-h+h*.16*k,w=h*(.13+.034*k);poly(c,x-w,y+h*.4,x,y,x+w,y+h*.4)}\n }\n }\n rect(-20,-10,1000,560,'rgba(90,170,255,'+(pulse*.095+flash)+')')\n}\nfunction snow(scroll){\n for(let i=1;i<=171;i++){\n let l=1+i%3,x=mod(rand(i*7)*1060-scroll*.085*l-t*15*l+9*Math.sin(i+t),1060)-50,y=mod(rand(i*17)*580+t*21*l,580)-20\n rect(x,y,l,l,l===3?'#ffffffcd':'#92efffb0')\n }\n}\nfunction ground(a,b,scroll){\n if(b<=a)return\n g.save();g.beginPath();g.rect(a,F,b-a,140);g.clip()\n rect(a,F,b-a,130,grad(F,110,'#4286e0','#113886','#070d38'))\n for(let x=-120-mod(scroll,96);x<1050;x+=96){\n rect(x,F+8,92,89,'#070f4e80');rect(x+5,F+14,82,74,'#18449566')\n poly('#7fdfff66',x,F,x+46,F,x+28,F+37,x+19,F+16,x+12,F+26)\n rect(x,F+6,96,5,mod(x+scroll,192)<96?red:lime)\n }\n glow(ice);rect(a,F,b-a,6,white);off();g.restore()\n}\nfunction spike(x,y,w,h,candy=false){\n g.save();g.translate(x,y);g.scale(w/38,h/44)\n glow(candy?red:ice,10);poly(white,-19,0,0,-44,19,0);off()\n poly(candy?red:'#081044',-16,0,0,-38,16,0)\n if(candy){poly(white,-12,-9,9,-17,11,-11,-15,-2);poly(white,-5,-26,3,-30,6,-24,-8,-19)}\n else{poly('#2476c7',0,-38,1,-5,16,0);poly(ice,0,-38,9,-9,6,-21)}\n g.restore()\n}\nfunction box(x,y,w){\n let n=Math.round(w/56),s=w/n\n for(let i=0;i<n;i++){\n let a=x+i*s,c=i%2?gold:lime\n glow(c,8);rect(a,y,s,56,c);off();rect(a+3,y+3,s-6,50,ink)\n rect(a+6,y+6,s-12,44,i%2?'#ac4b24':'#ce1249')\n if(i%2){for(let j=9;j<s-6;j+=10){circle(a+j,y+10,3,white);circle(a+j,y+45,3,white)}}\n else{rect(a+s/2-5,y+4,10,48,c);rect(a+4,y+17,s-8,8,c)}\n }\n}\nfunction hero(x,y,angle=0,scale=1,ship=false,id=prefs.skin){\n g.save();g.translate(x,y);g.rotate(angle);g.scale(scale,scale)\n if(ship){poly(gold,-36,13,23,13,38,2,31,20,-29,20);poly(red,-34,-8,17,-5,32,-15,23,11,-24,11);g.translate(-4,-10);g.scale(.64,.64)}\n let c=colors[id];glow(c);rect(-21,-21,42,42,c);off();rect(-19,-19,38,38,ink);rect(-16,-16,32,32,grad(-16,32,c,['#940022','#80cfff','#078351','#231144'][id]))\n rect(-15,-12,30,24,ink)\n // Circular eyes, with a shared blink and a gaze tied to vertical speed.\n const live=mode==='run'||mode==='pause'||mode==='win'\n const blink=Math.min(1,.055+Math.abs(mod(t+id*.41,3.16)-2.84)*12)\n const dx=live?1.4:Math.sin(t*2)*1.55\n const dy=live?Math.tanh(p.v/220)*1.65:Math.cos(t*2.4)*.9\n const iris=[gold,ice,lime,red][id]\n for(let k of [-1,1]){\n   g.save();g.translate(k*7.35,-2);g.scale(1,blink)\n   glow(iris,5);circle(0,0,6.55,white);off()\n   circle(dx,dy,4.4,iris);circle(dx,dy,2.95,ink)\n   circle(dx-1,dy-1.25,1.18,white)\n   g.restore()\n   if(id===3)poly(gold,k*9,-17,k*22,-33,k*20,-13)\n }\n rect(-6,7,12,2,white)\n if(id===1){rect(-12,-34,24,16,ink);rect(-20,-21,40,5,ink);rect(-11,-26,22,4,red);poly('#f93',0,3,7,6,0,6)}\n if(id===0||id===2){\n poly(ink,-20,-20,-6,-39,13,-37,28,-23,13,-24,19,-18)\n poly(c,-17,-20,-5,-37,12,-35,26,-23,10,-27,17,-20)\n rect(-21,-23,42,8,white);circle(26,-22,5,white)\n }\n g.restore()\n}\nfunction tunnel(a,b,scroll){\n const start=a*unit-scroll,len=b-a\n if(start>980||start+len*unit<0)return\n for(let side of [-1,1]){\n let points=[]\n for(let i=0;i<=len*20;i++){\n let u=i/20,x=start+u*unit\n if(x< -40||x>1000)continue\n points.push(x,lane(a,u)+side*radius(a,u,len))\n }\n if(points.length<4)continue\n let edge=side<0?0:F\n poly(grad(0,F,'#100018','#500532','#100018'),points[0],edge,...points,points[points.length-2],edge)\n g.beginPath()\n for(let i=0;i<points.length;i+=2)g.lineTo(points[i],points[i+1])\n glow(red);g.strokeStyle=red;g.lineWidth=8;g.stroke();off();g.strokeStyle=white;g.lineWidth=2;g.stroke()\n }\n}\nfunction scene(){\n let scroll=p.b*unit-211,pulse=prefs.fx?(1-p.b%1)**4:0\n g.save()\n let z=1+.009*pulse\n g.translate(480+(Math.random()-.5)*shake,270+(Math.random()-.5)*shake);g.scale(z,z);g.translate(-480,-270)\n sky(scroll,pulse)\n if(level===2)rect(-10,0,980,F,'#97002b62')\n for(let [a,b] of waves)tunnel(a,b,scroll)\n let a=-20\n for(let o of objects)if(o.k==='pit'){\n let x=o.x-scroll-o.w/2\n if(x+o.w<0||x>980)continue\n ground(a,x,scroll);a=x+o.w\n }\n ground(a,980,scroll)\n for(let o of objects){\n let x=o.x-scroll,w=o.w\n if(x<-200||x>1140)continue\n switch(o.k){\n case 'box':box(x-w/2,F-o.h,w);break\n case 'spike':case 'low':spike(x,F,w,o.h,Math.round(o.x/38)%2===0);break\n case 'high':spike(x,64,w,-o.h);break\n case 'pad':glow(gold);poly(gold,x-34,F,x-23,F-11,x+23,F-11,x+34,F);off();label('▲',x,F-25,18,gold);break\n case 'orb':glow(gold);circle(x,o.y,23+pulse*5,white);circle(x,o.y,20+pulse*5,ink);circle(x,o.y,15,gold);off();label('TAP',x,o.y-48,18);break\n case 'wave':case 'in':case 'out':\n let c=o.k==='wave'?gold:o.k==='in'?lime:red\n glow(c);g.strokeStyle=c;g.lineWidth=7;g.beginPath();g.ellipse(x,264,29,165,0,0,7);g.stroke();off()\n label(o.k==='wave'?'WAVE • HOLD ↑ RELEASE ↓':o.k==='in'?'HOLD TO FLY':'CUBE',Math.min(812,Math.max(140,x)),83,18,c);break\n }\n }\n if(p.ship){rect(-10,0,980,64,'#09072b');rect(-10,62,980,3,ice)}\n let finish=end*unit-scroll\n if(finish<1000)for(let i=0;i<24;i++)rect(finish+i%2*13,120+i*13,13,13,white)\n if(mode!=='dead'){\n if(p.wave){\n glow(gold);g.beginPath()\n for(let q of trail)g.lineTo(q.x-scroll,q.y)\n g.strokeStyle=gold;g.lineWidth=7;g.stroke();off();g.strokeStyle=white;g.lineWidth=3;g.stroke()\n g.save();g.translate(211,p.y-20);g.rotate(p.angle)\n poly(ink,22,0,-15,-15,-10,0,-15,15)\n poly(gold,18,0,-12,-11,-6,0,-12,11);poly(white,12,0,-5,-4,-2,0,-5,4);g.restore()\n }else{\n trail.forEach((q,i)=>{g.globalAlpha=i/trail.length*.8;let s=4+i;rect(q.x-scroll-s/2,q.y-s/2,s,s,[red,gold,ice][i%3])})\n g.globalAlpha=1;hero(211,p.y-20,p.angle,1,p.ship)\n }\n }\n snow(scroll);g.restore()\n if(p.b<5)label('Attempt '+attempt,480,138,36)\n if(p.b<4)label(['TAP TO JUMP   •   HOLD TO REPEAT','TAP THE GOLD ORBS IN MID-AIR','HELLFROST  •  WAVE + SHIP'][level],480,181,17,ice)\n if(t<until)label(msg,480,218,20,gold)\n}\n// Hand-built pixel wordmark\nconst font={I:[31,4,4,4,4,4,31],N:[17,25,25,21,19,19,17],S:[31,16,16,31,1,1,31],A:[14,17,17,31,17,17,17],E:[31,16,16,30,16,16,31],D:[30,17,17,17,17,17,30],H:[17,17,17,31,17,17,17]}\nfunction logo(){\n g.save();g.translate(480,108+Math.sin(t*2)*3);g.transform(1,0,-.09,1,0,0)\n for(let [r,dy,c] of [[9,7,ice],[8,8,ink],[6,0,ink],[2,0,white],[0,0,null]]){\n let x=-365\n for(let ch of 'INSANE DASH'){\n if(ch===' '){x+=24;continue}\n font[ch].forEach((row,j)=>{for(let i=0;i<5;i++)if(row&(16>>i))rect(x+i*12-r,j*13-r+dy,12+r*2,13+r*2,c||(x<50?['#fff','#c9ffff','#82fbff','#45ddff','#20aeff','#1874ff','#5454fd']:['#fff','#ffd6c1','#ff9576','#ff494b','#ff224c','#f20843','#b9004f'])[j])})\n x+=72\n }\n }\n g.restore()\n}\n// UI and navigation\nfunction panel(x,y,w,h,c){\n x-=w/2;y-=h/2\n const shape=(d,dy,color)=>poly(color,x+11,y+d+dy,x+w-11,y+d+dy,x+w-d,y+11+dy,x+w-d,y+h-11+dy,x+w-11,y+h-d+dy,x+11,y+h-d+dy,x+d,y+h-11+dy,x+d,y+11+dy)\n shape(0,5,ink);shape(0,0,ink);shape(3,0,c);shape(6,0,grad(y,h,'#222760','#080b30'))\n}\nfunction btn(s,x,y,w,h,c,fn,size=22){\n panel(x,y,w,h,c);if(s)label(s,x,y+1,size,c)\n buttons.push({mode,x,y,w,h,fn})\n}\nfunction back(){btn('‹',47,44,63,54,ice,()=>mode='home',38)}\nfunction ui(){\n buttons=[]\n if(['home','skins','settings','select'].includes(mode)){\n let scroll=t*50\n sky(scroll,0);ground(-10,980,scroll)\n for(let i=0;i<3;i++)spike(708+40*i,F,40,49,i===1)\n box(837,376,112);box(886,320,56)\n for(let i=0;i<2;i++)spike(71+40*i,F,40,49,i===0)\n let u=t*1.7%Math.PI\n for(let i=20;i>=0;i--){let v=mod(u-i*.026,Math.PI);g.globalAlpha=1-i/21;rect(191-i*8,403-118*Math.sin(v),14,14,[ice,gold,red][i%3])}\n g.globalAlpha=1;hero(199,403-118*Math.sin(u),u/2,1.42)\n if(mode==='home'){\n logo()\n label('✦    M I D N I G H T    F R E E Z E    ✦',480,65,16,ice)\n btn('',480,317,188,102,lime,()=>mode='select')\n rect(397,278,166,76,grad(278,76,'#adff70','#1ae891','#00af74'))\n poly(ink,419,295,419,337,451,316);label('PLAY',502,318,35,ink,0)\n btn('',317,318,82,78,gold,()=>mode='skins');hero(317,324,0,.93)\n btn('⚙',643,318,82,78,ice,()=>mode='settings',46)\n label('SKINS',317,381,15);label('SETTINGS',643,381,15)\n label('SPACE  /  ↑  /  TAP     •     JUMP & FLY',480,487,17,ice)\n }else{\n rect(0,0,960,540,'#030623aa');back()\n if(mode==='select'){\n label('SELECT LEVEL',480,69,42)\n levels.forEach(([name,diff],i)=>{\n let y=162+i*101,c=[lime,gold,red][i]\n btn('',480,y,614,87,c,()=>start(i,practice))\n label('0'+(i+1),229,y,30,c);label(name,459,y-10,25)\n label(diff+'   /   '+levels[i][3].split(' ').length*4*B+' s',459,y+17,15,c)\n label(prefs.best[i]+'%',698,y,25,c)\n })\n btn('PRACTICE   '+(practice?'ON':'OFF'),480,461,273,58,practice?lime:ice,()=>practice=!practice)\n label(practice?'C OR FLAG TO SAVE  •  PRACTICE DOESN’T COUNT TOWARD UNLOCKS':'COMPLETE EACH LEVEL TO UNLOCK A SKIN',480,516,14)\n }else if(mode==='settings'){\n label('SETTINGS',480,96,44)\n btn('SOUND   '+(prefs.mute?'OFF':'ON'),480,194,350,66,gold,mute)\n btn('EFFECTS   '+(prefs.fx?'ON':'OFF'),480,282,350,66,ice,()=>{prefs.fx=!prefs.fx;save()})\n label('P / ESC   PAUSE      •      M   MUTE      •      C   CHECKPOINT',480,384,17)\n label('Wave & sleigh • Hold to rise, release to dive.',480,427,18,ice)\n }else{\n label('CUBE SKINS',480,102,44)\n names.forEach((s,i)=>{\n let x=159+i*214,open=!i||prefs.best[i-1]===100\n btn('',x,284,195,231,prefs.skin===i?lime:ice,()=>{if(open){prefs.skin=i;save()}})\n hero(x,251,0,1.8,false,i);label(s,x,319,21);label(open?prefs.skin===i?'EQUIPPED':'EQUIP':'BEAT LEVEL '+i,x,361,16,open?lime:gold)\n })\n }\n }\n snow(scroll)\n }else{\n scene()\n let pct=Math.min(100,Math.floor(100*p.b/end))\n rect(244,23,435,20,ink);rect(247,26,429,14,'#344277');rect(247,26,429*pct/100,14,lime)\n label(pct+'%',723,34,22)\n if(mode==='run'){\n btn('Ⅱ',915,35,62,52,white,pause)\n if(practice)btn('⚑',839,35,62,52,gold,mark,30)\n }\n if(mode==='pause'||mode==='win'){\n let win=mode==='win'\n rect(0,0,960,540,'#010321aa');panel(480,270,568,400,ice)\n label(win?'Level Complete!':'PAUSED',480,138,43,lime)\n label(win?practice?'PRACTICE COMPLETE':names[level+1]+' unlocked!':levels[level][0]+'  •  Attempt '+attempt,480,194,21,gold)\n btn(win?(level===2?'PLAY AGAIN':'NEXT LEVEL'):'RESUME',480,260,310,63,lime,()=>win?start((level+1)%3,practice):pause())\n btn('RESTART',480,337,310,60,gold,()=>start(level,practice))\n btn('LEVELS',480,413,310,60,ice,()=>{record();mode='select'})\n }\n }\n if(mode!=='home'&&mode!=='run'&&mode!=='pause'&&mode!=='win')return\n btn(prefs.mute?'OFF':'♫',mode==='home'?909:53,36,70,51,ice,mute,prefs.mute?16:27)\n}\n// Delta-time loop. At maximum speed each physics step moves under two pixels.\nlet last=0\nfunction frame(now){\n let dt=Math.min(.08,(now-last)/1000);last=now;t+=dt\n if(mode==='run'){\n let n=Math.ceil(dt*300)\n for(let i=0;i<n&&mode==='run';i++)step(dt/n)\n if(mode==='run'){music();trail.push({x:p.b*unit,y:p.y-20});if(trail.length>(p.wave?60:16))trail.shift()}\n }else if(mode==='dead'&&(dead-=dt)<=0)reset()\n if(!prefs.fx)shake=flash=0\n shake*=Math.exp(-6*dt);flash*=Math.exp(-9*dt)\n ui()\n if(['dead','win','run'].includes(mode)){\n particles=particles.filter(q=>q.life>0)\n for(let q of particles){\n if(dead<.63){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=dt*(mode==='win'?90:1370);q.life-=dt}\n g.save();g.translate(q.x,q.y);g.rotate(q.x+t*6);poly(q.c,-4,-6,5,-3,1,9);g.restore()\n }\n }\n requestAnimationFrame(frame)\n}\nrequestAnimationFrame(frame)\n<\/script><\/html>\n";
+const arcade=document.getElementById("arcade");
+function routeGame(){
+ const open=location.hash==="#insane-dash";
+ if(open===!arcade.hidden)return;
+ arcade.hidden=!open;
+ if(open){
+ const frame=document.createElement("iframe");
+ frame.title="INSANE DASH";
+ frame.onload=()=>frame.contentWindow.focus();
+ frame.srcdoc=gameHTML;
+ arcade.append(frame);
+ }else{
+ arcade.querySelector("iframe")?.remove();
+ if(document.fullscreenElement)document.exitFullscreen();
+ document.querySelector(".play")?.focus();
+ }
+}
+addEventListener("hashchange",routeGame);
+document.getElementById("exitGame").onclick=()=>location.replace("#games");
+const expand=document.getElementById("expandGame");
+expand.hidden=!document.fullscreenEnabled;
+expand.onclick=async()=>{
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await arcade.requestFullscreen()}catch{}
+ arcade.querySelector("iframe")?.focus()
+};
+document.addEventListener("fullscreenchange",()=>expand.textContent=document.fullscreenElement?"Exit full screen":"Full screen");
+
+/* ===== ADD YOUR GAMES HERE =====
+   Copy an entry, change the fields. Put your game's link in "url" (e.g. "games/mygame.html").
+   Leave url empty ("") to show COMING SOON. */
+const GAMES=[
+  {title:"INSANE DASH",tag:"GAME 1 · RHYTHM PLATFORMER",desc:"Jump through ice spikes, fly a sleigh and survive two wave tunnels in the Demon finale.",emoji:"",url:"#insane-dash",grad:"linear-gradient(135deg,#00f0ff,#3b2bff)",color:"#00f0ff"},
+  {title:"Game 2",tag:"ACTION",desc:"Your second game goes here. Ready for the big leagues.",emoji:"🚀",url:"",grad:"linear-gradient(135deg,#ff2bd6,#ff8a2b)",color:"#ff2bd6"}
+];
+
+const grid=document.getElementById("grid");
+GAMES.forEach(g=>{
+  const c=document.createElement("article");
+  c.className="card reveal";
+  c.style.setProperty("--glow",g.color);
+  c.style.setProperty("--g",g.grad);
+  const on=!!g.url;
+  c.innerHTML='<div class="thumb"><span>'+g.emoji+'</span></div><div class="body"><div class="tag">'+g.tag+'</div><h3></h3><p></p><a class="play'+(on?'':' off')+'" '+(on?'href="'+g.url+'"':'')+'>'+(on?'▶ PLAY NOW':'COMING SOON')+'</a></div>';
+  c.querySelector("h3").textContent=g.title;
+  c.querySelector("p").textContent=g.desc;
+  if(g.url==="#insane-dash"){
+    c.style.cursor="pointer";
+    c.onclick=ev=>{if(!ev.target.closest("a"))location.hash=g.url};
+    c.querySelector(".thumb").innerHTML=`<svg viewBox="0 0 400 190" width="100%" height="190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="night" x2="0" y2="1"><stop stop-color="#100832"/><stop offset="1" stop-color="#145ff1"/></linearGradient></defs>
+    <rect width="400" height="190" fill="url(#night)"/><circle cx="322" cy="58" r="41" fill="#c6faff"/>
+    <path fill="#281a73" d="M0 112L60 50L147 135L219 70L270 120L358 57L400 110V190H0Z"/>
+    <path stroke="#74faff" stroke-width="4" fill="#080a33" d="M0 163H168L191 113L214 163L237 113L260 163H400V200H0Z"/>
+    <path stroke="#ffdf47" stroke-width="6" fill="none" d="M0 141L42 96L70 124L127 67"/>
+    <g transform="translate(134 59) rotate(22)"><rect x="-30" y="-30" width="60" height="60" fill="#fa2046" stroke="#fff" stroke-width="3"/><rect x="-23" y="-17" width="46" height="35" fill="#081027"/><g fill="white"><circle cx="-11" r="10"/><circle cx="11" r="10"/></g><circle cx="-8" r="6"/><circle cx="14" r="6"/></g>
+    <path stroke="white" stroke-width="3" d="M23 39h4M67 72h4M181 29h4M215 57h4M267 24h4M372 89h4M304 117h4"/></svg>`;
+  }
+  grid.appendChild(c);
+});
+const e=document.createElement("article");
+e.className="card empty reveal";
+e.innerHTML='<div><big>+</big>Your next game<br>lands here</div>';
+grid.appendChild(e);
+
+routeGame();
+/* 3D tilt */
+document.querySelectorAll(".card").forEach(c=>{
+  c.addEventListener("pointermove",ev=>{
+    const r=c.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;
+    c.style.transform="rotateY("+x*14+"deg) rotateX("+(-y*14)+"deg) scale(1.03)";
+  });
+  c.addEventListener("pointerleave",()=>c.style.transform="");
+});
+
+/* ticker */
+const words=["NEW GAMES SOON","★","HIGH SCORES","★","PLAY NOW","★","JEAN-YVES GAMES","★"];
+let t="";for(let i=0;i<8;i++)t+=words.map(w=>w==="★"?"<b>★</b>":w).join("  &nbsp; ")+" &nbsp; ";
+document.getElementById("tk").innerHTML=t;
+
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(x=>{
+  if(!x.isIntersecting)return;
+  x.target.classList.add("in");
+  x.target.querySelectorAll("[data-n]").forEach(el=>{
+    const n=+el.dataset.n;let v=0;const s=Math.max(1,Math.ceil(n/60));
+    const id=setInterval(()=>{v=Math.min(n,v+s);el.textContent=v;if(v>=n)clearInterval(id)},25);
+  });
+  io.unobserve(x.target);
+}),{threshold:.2});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* cursor glow */
+const gl=document.getElementById("glow");
+addEventListener("pointermove",ev=>{gl.style.left=ev.clientX+"px";gl.style.top=ev.clientY+"px"});
+
+/* theme */
+const root=document.documentElement;
+document.getElementById("th").onclick=()=>{
+  const dark=getComputedStyle(root).getPropertyValue("--bg").trim()==="#07060f";
+  root.dataset.theme=dark?"light":"dark";
+};
+
+/* particle field */
+const cv=document.getElementById("fx"),cx=cv.getContext("2d");
+let W,H,P=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length:Math.min(90,Math.floor(W/14))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,h:Math.random()<.5?185:310}))}
+rs();addEventListener("resize",rs);
+(function loop(){
+  if(!arcade.hidden){requestAnimationFrame(loop);return}
+  cx.clearRect(0,0,W,H);
+  P.forEach((p,i)=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;
+    if(p.y<0||p.y>H)p.vy*=-1;
+    cx.fillStyle="hsla("+p.h+",100%,65%,.8)";
+    cx.beginPath();cx.arc(p.x,p.y,2,0,6.3);cx.fill();
+    for(let j=i+1;j<P.length;j++){
+      const q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+      if(d<120){cx.strokeStyle="hsla("+p.h+",100%,65%,"+(.18-d/800)+")";cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}
+    }
+  });
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
